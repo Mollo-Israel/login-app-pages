@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>Dashboard</h1>
+    <p id="hello"></p>
+    <button id="logout">Salir</button>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+    if (!token) {
+      window.location.href = "index.html";
+    } else {
+      const email = localStorage.getItem("email") || "";
+      const name = localStorage.getItem("name") || "Usuario";
+      document.getElementById("hello").textContent = `Bienvenido, ${name} (${email})`;
+    }
+
+    document.getElementById("logout").onclick = () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("email");
+      localStorage.removeItem("name");
+      window.location.href = "index.html";
+    };
+  </script>
+</body>
+</html>
